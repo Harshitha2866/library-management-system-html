@@ -1,91 +1,66 @@
 # Library Management System
 
-A full-stack Library Management System that allows users to browse, borrow and return books while administrators can manage the complete library collection.
+A full-stack Library Management System that allows students to browse, borrow, and return books while administrators manage the library collection.
 
-The application uses role-based authentication to ensure that users and administrators have access only to the features they are authorized to use.
+The application uses JWT-based authentication and role-based access control to provide separate functionality for administrators and students.
+
+**Live Application:** https://library-management-system-html.netlify.app/
+
+**GitHub Repository:** https://github.com/Harshitha2866/library-management-system-html
 
 ## Features
 
-### User
-
-- Secure user login
-- View all available books
+### Student
+- Secure student login
+- View available books
 - Search books by title or author
 - View total and available copies
 - Borrow available books
 - Return borrowed books
-- Track books borrowed by the logged-in user
+- View personal borrowing records
 
 ### Admin
-
 - Secure admin login
-- View all books
+- View and manage books
 - Add new books
 - Edit existing books
-- Delete books
+- Archive books
 - Manage total and available copies
-- Prevent deletion of books with borrowed copies
+- Prevent archiving books with active rentals
+- View student rental records
 
 ### Authentication & Security
-
 - JWT-based authentication
 - Role-based access control
 - Protected REST API endpoints
-- Separate permissions for Admin and User
-- Unauthorized requests return appropriate HTTP status codes
-- Login session expires automatically
-- Sensitive environment variables are excluded from Git
+- Separate permissions for Admin and Student
+- Automatic login session expiration
+- Environment variables excluded from Git
 
 ## Tech Stack
 
-### Frontend
-
+**Frontend**
 - HTML5
 - CSS3
 - JavaScript
 
-### Backend
-
+**Backend**
 - Node.js
 - Express.js
 - REST APIs
 
-### Database
+**Database**
+- TiDB Cloud (MySQL compatible)
+- MySQL2
 
-- MySQL
-
-### Authentication
-
-- JWT-style token authentication
+**Authentication**
+- JSON Web Tokens (JWT)
 - Role-based authorization
-- Protected API routes
 
-### Deployment
-
-- Netlify — Frontend
-- Render — Backend
-
-## Screenshots
-
-### Login Page
-
-![Login Page](screenshots/login.png)
-
-### Admin Dashboard
-
-![Admin Dashboard](screenshots/admin-dashboard.png)
-
-### Book Management
-
-![Book Management](screenshots/books.png)
-
-### User Dashboard
-
-![User Dashboard](screenshots/user-dashboard.png)
-
-### Borrow and Return
-
-![Borrow and Return](screenshots/borrow-return.png)
+**Deployment**
+- Netlify – Frontend
+- Render – Backend
+- TiDB Cloud – Database
 
 ## Project Structure
 
@@ -97,44 +72,69 @@ library-management-system-html/
 │   ├── admin.html
 │   ├── user.html
 │   ├── books.html
+│   ├── borrow-books.html
+│   ├── my-rentals.html
+│   ├── rentals.html
 │   ├── add-book.html
 │   ├── edit-book.html
 │   │
 │   ├── css/
-│   │   ├── style.css
-│   │   ├── navbar.css
-│   │   ├── books.css
-│   │   ├── dashboard.css
-│   │   ├── form.css
-│   │   ├── login.css
-│   │   ├── footer.css
-│   │   └── responsive.css
-│   │
 │   └── js/
-│       ├── api.js
-│       ├── auth.js
-│       ├── login.js
-│       ├── books.js
-│       ├── addBook.js
-│       └── editBook.js
 │
 ├── server/
 │   ├── config/
-│   │   ├── db.js
-│   │   └── authController.js
-│   │
+│   │   └── db.js
 │   ├── controllers/
 │   │   ├── authController.js
 │   │   └── bookController.js
-│   │
 │   ├── middleware/
 │   │   └── authMiddleware.js
-│   │
 │   ├── routes/
 │   │   ├── authRoutes.js
 │   │   └── bookRoutes.js
-│   │
-│   └── server.js
+│   ├── server.js
+│   └── package.json
 │
 ├── .gitignore
 └── README.md
+```
+
+## Running Locally
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Harshitha2866/library-management-system-html.git
+```
+
+2. Navigate to the backend:
+
+```bash
+cd library-management-system-html/server
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Configure the `.env` file with your database credentials and JWT secret.
+
+5. Start the backend:
+
+```bash
+npm start
+```
+
+6. Open `client/index.html` using a local development server.
+
+## Deployment
+
+The application is deployed using Netlify for the frontend, Render for the backend, and TiDB Cloud for database hosting.
+
+**Live Demo:** https://library-management-system-html.netlify.app/
+
+## Author
+
+Harshitha Minnikanti
