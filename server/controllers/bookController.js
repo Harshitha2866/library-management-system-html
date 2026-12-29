@@ -3,6 +3,7 @@ const db = require("../config/db");
 
 // GET ALL BOOKS
 
+
 exports.getAllBooks = (req, res) => {
 
     const userId = req.user.id;
@@ -25,6 +26,8 @@ exports.getAllBooks = (req, res) => {
             AND r.user_id = ?
             AND r.status = 'active'
 
+        WHERE b.is_deleted = 0
+
         ORDER BY b.book_id
         `,
 
@@ -43,6 +46,7 @@ exports.getAllBooks = (req, res) => {
         }
     );
 };
+
 
 
 // GET BOOK BY ID
@@ -268,15 +272,19 @@ exports.updateBook = (req, res) => {
 // ADMIN ONLY
 
 
+
 exports.deleteBook = (req, res) => {
+
     const { id } = req.params;
 
     db.query(
         `SELECT book_id
          FROM books
-         WHERE book_id = ?`,
+         WHERE book_id = ?
+         AND is_deleted = 0`,
         [id],
         (err, result) => {
+
             if (err) {
                 return res.status(500).json({
                     message: err.message
@@ -296,6 +304,7 @@ exports.deleteBook = (req, res) => {
                  AND status = 'active'`,
                 [id],
                 (err, rentalResult) => {
+
                     if (err) {
                         return res.status(500).json({
                             message: err.message
@@ -304,23 +313,25 @@ exports.deleteBook = (req, res) => {
 
                     if (rentalResult[0].active_rentals > 0) {
                         return res.status(400).json({
-                            message: "Cannot delete this book because it is currently borrowed by a student. Please wait until all copies are returned."
+                            message: "Cannot archive this book because it is currently borrowed. Please wait until all copies are returned."
                         });
                     }
 
                     db.query(
-                        `DELETE FROM books
+                        `UPDATE books
+                         SET is_deleted = 1
                          WHERE book_id = ?`,
                         [id],
                         (err) => {
+
                             if (err) {
                                 return res.status(500).json({
-                                    message: "Unable to delete this book. It may have existing rental history."
+                                    message: "Unable to archive this book."
                                 });
                             }
 
                             res.json({
-                                message: "Book deleted successfully"
+                                message: "Book archived successfully. Rental history has been preserved."
                             });
                         }
                     );
@@ -329,6 +340,7 @@ exports.deleteBook = (req, res) => {
         }
     );
 };
+
 
 
 
@@ -665,6 +677,50 @@ exports.getAllRentals = (req, res) => {
                     message:
                         "Failed to fetch rental information"
 
+                });
+            }
+
+            res.json(result);
+        }
+    );
+};
+
+// GET MY RENTALS
+// USER ONLY
+
+exports.getMyRentals = (req, res) => {
+
+    const userId = req.user.id;
+
+    db.query(
+        `
+        SELECT
+            r.id AS rental_id,
+            r.book_id,
+            b.title,
+            b.author,
+            r.rented_at,
+            r.status
+
+        FROM rentals r
+
+        JOIN books b
+            ON r.book_id = b.book_id
+
+        WHERE r.user_id = ?
+
+        AND r.status = 'active'
+
+        ORDER BY r.rented_at DESC
+        `,
+        [userId],
+
+        (err, result) => {
+
+            if (err) {
+
+                return res.status(500).json({
+                    message: err.message
                 });
             }
 

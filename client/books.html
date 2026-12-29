@@ -18,7 +18,7 @@
 </head>
 
 
-<body>
+<body data-page="view">
 
 
     <!-- ================= NAVBAR ================= -->
@@ -33,15 +33,27 @@
         <div class="nav-links">
 
             <a href="#" id="homeLink">
-                Home
+                Dashboard
             </a>
 
             <a href="books.html" class="active">
-                Books
+                Manage Books
+            </a>
+
+            <a href="borrow-books.html" id="borrowLink">
+                Borrow Books
+            </a>
+
+            <a href="my-rentals.html" id="myRentalsLink">
+                My Borrowed Books
             </a>
 
             <a href="add-book.html" id="addBookLink">
                 Add Book
+            </a>
+
+            <a href="rentals.html" id="rentalsLink">
+                Rental Records
             </a>
 
             <a href="#" onclick="logout()">
@@ -117,7 +129,7 @@
                             Borrowed
                         </th>
 
-                        <th>
+                        <th id="actionsHeader">
                             Actions
                         </th>
 
@@ -161,24 +173,41 @@
 
     <script>
 
-        // Set Home according to logged-in role
+        const homeLink = document.getElementById("homeLink");
+        const manageBooksLink = document.querySelector(
+            '.nav-links a[href="books.html"]'
+        );
 
-        const homeLink =
-            document.getElementById("homeLink");
-
-        const addBookLink =
-            document.getElementById("addBookLink");
-
+        const addBookLink = document.getElementById("addBookLink");
+        const rentalsLink = document.getElementById("rentalsLink");
+        const borrowLink = document.getElementById("borrowLink");
+        const myRentalsLink = document.getElementById("myRentalsLink");
 
         if (currentUser.role === "admin") {
 
             homeLink.href = "admin.html";
+            homeLink.textContent = "Dashboard";
+
+            manageBooksLink.textContent = "Manage Books";
+
+            addBookLink.style.display = "";
+            rentalsLink.style.display = "";
+
+            borrowLink.style.display = "none";
+            myRentalsLink.style.display = "none";
 
         } else {
 
             homeLink.href = "user.html";
+            homeLink.textContent = "Dashboard";
+
+            manageBooksLink.textContent = "View Books";
 
             addBookLink.style.display = "none";
+            rentalsLink.style.display = "none";
+
+            borrowLink.style.display = "";
+            myRentalsLink.style.display = "";
         }
 
     </script>

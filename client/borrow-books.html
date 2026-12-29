@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Borrow Books | Library Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/books.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+
+<body data-page="borrow">
+
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+
+        <div class="nav-links">
+
+            <a href="user.html">Dashboard</a>
+
+            <a href="books.html">View Books</a>
+
+            <a href="borrow-books.html" class="active">
+                Borrow Books
+            </a>
+
+            <a href="my-rentals.html">
+                My Borrowed Books
+            </a>
+
+            <a href="#" onclick="logout()">
+                Logout
+            </a>
+
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="page-title">
+            <h2>Borrow Books</h2>
+            <p>Choose an available book from the library collection.</p>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by Title or Author"
+                onkeyup="searchBooks()"
+            >
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Price</th>
+                        <th>Total Copies</th>
+                        <th>Available</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookTableBody"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p>
+            © Library Management System |
+            Developed by Harshitha Minnikanti
+        </p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/books.js"></script>
+
+</body>
+</html>

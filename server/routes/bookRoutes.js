@@ -12,7 +12,8 @@ const {
     deleteBook,
     borrowBook,
     returnBook,
-    getAllRentals
+    getAllRentals,
+    getMyRentals
 } = require("../controllers/bookController");
 
 
@@ -46,6 +47,12 @@ router.get(
     getAllRentals
 );
 
+router.get(
+    "/my-rentals",
+    authenticateToken,
+    requireRole("user"),
+    getMyRentals
+);
 
 // VIEW SINGLE BOOK
 
@@ -108,6 +115,8 @@ router.put(
     requireRole("user"),
     returnBook
 );
+
+
 
 
 // EXPORT

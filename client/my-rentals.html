@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Borrowed Books | Library Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/books.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+
+        <div class="nav-links">
+
+            <a href="user.html">Dashboard</a>
+
+            <a href="books.html">View Books</a>
+
+            <a href="borrow-books.html">Borrow Books</a>
+
+            <a href="my-rentals.html" class="active">
+                My Borrowed Books
+            </a>
+
+            <a href="#" onclick="logout()">
+                Logout
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <div class="page-title">
+            <h2>My Borrowed Books</h2>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Borrowed Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="myRentalsTableBody">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>
+            © Library Management System |
+            Developed by Harshitha Minnikanti
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/my-rentals.js"></script>
+
+</body>
+</html>

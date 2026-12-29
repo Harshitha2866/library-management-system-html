@@ -1,5 +1,5 @@
 const RENTALS_URL =
-    "https://library-management-system-api-srx4.onrender.com/api/books/rentals";
+    "http://localhost:5000/api/books/rentals";
 
 let allRentals = [];
 
