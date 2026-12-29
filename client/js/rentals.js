@@ -1,5 +1,4 @@
-const RENTALS_URL =
-    "http://localhost:5000/api/books/rentals";
+const RENTALS_URL = "https://library-management-api-harshitha.onrender.com/api/books/rentals";
 
 let allRentals = [];
 

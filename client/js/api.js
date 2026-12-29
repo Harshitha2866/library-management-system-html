@@ -1,6 +1,5 @@
-const API_URL = "http://localhost:5000/api/books";
-
-const AUTH_URL = "http://localhost:5000/api/auth";
+const API_URL = "https://library-management-api-harshitha.onrender.com/api/books";
+const AUTH_URL = "https://library-management-api-harshitha.onrender.com/api/auth";
     
 
 // AUTHENTICATED API REQUEST
